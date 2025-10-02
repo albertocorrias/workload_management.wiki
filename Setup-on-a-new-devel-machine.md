@@ -5,6 +5,7 @@
   * `CREATE DATABASE workload_db;`
   * `CREATE USER workload_user WITH PASSWORD '******';`
   * `GRANT ALL PRIVILEGES ON DATABASE workload_db TO workload_user;`
+  * Connect to the newly created Database `\c workload_db;` and then `GRANT CREATE ON SCHEMA public TO workload_user;` (see #26)
 
 The settings for`workload_db` and `workload_user` are as follows
 * There must be a file in the home directory `~/.pg_service.conf` which includes the block
@@ -22,4 +23,6 @@ localhost:5432:workload_db:workload_user:******
 
 ```
 where ***** is the same password set above. This `.pgpass` file must have a `chmod 0600 .pgpass` permission set up applied to it.
+
+Finally `python manage.py migrate` should work.
 
