@@ -26,3 +26,14 @@ where ***** is the same password set above. This `.pgpass` file must have a `chm
 
 Finally `python manage.py migrate` should work.
 
+At this point, the DB is empty. We need a superuser
+```
+python manage.py createsuperuser
+```
+and follow the instructions
+
+
+
+
+
+
