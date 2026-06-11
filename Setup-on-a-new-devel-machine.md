@@ -24,6 +24,8 @@ localhost:5432:workload_db:workload_user:******
 ```
 where ***** is the same password set above. This `.pgpass` file must have a `chmod 0600 .pgpass` permission set up applied to it.
 
+Before migrating, add ```export DJANGO_DEVEL_KEY="*********************"``` at the end of .venv/bin/activate
+
 Finally `python manage.py migrate` should work.
 
 At this point, the DB is empty. We need a superuser
