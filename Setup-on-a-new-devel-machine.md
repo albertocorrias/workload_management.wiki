@@ -1,3 +1,5 @@
+This is the general guidelines. See #34 for the tenant-specific aspects, which are now a must. 
+
 * Install all pre-requisites and checkout the code (see README)
 * Set up the database
   * `sudo su - postgres`
