@@ -28,13 +28,38 @@ where ***** is the same password set above. This `.pgpass` file must have a `chm
 
 Before migrating, add ```export DJANGO_DEVEL_KEY="*********************"``` at the end of .venv/bin/activate
 
-Finally `python manage.py migrate` should work.
+Run the commands to set up django-tenants. In particular:
 
-At this point, the DB is empty. We need a superuser
 ```
+python manage.py migrate_schemas --shared
+```
+Then one must create a tenant whose schema is 'public'. This can be done in the shell
+```
+python manage.py shell
+```
+and in the shell
+```
+tenant = School(schema_name='public',name='root')
+tenant.save()
+domain=Domain()
+domain.domain='localhost'
+domain.tenant=tenant
+domain.save()
+```
+then exit() to exit the shell.
+
+Create another tenant with its own schema. This can be done through
+```
+python manage.py create_tenant
+```
+where the requested schema name is specific to the tenant (all small letter, no special characters). The name of the tenant is intended to be human-readable (can have spaces). The domain is xxxx.localhost where xxxx is the schema of the tenant (change localhost to actual server name in production).
+
+Finally, create the super users
+```
+python manage.py create_tenant_superuser
 python manage.py createsuperuser
 ```
-and follow the instructions
+
 
 
 
